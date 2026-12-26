@@ -97,9 +97,105 @@ async function membrosDoGrupo(grupoId, client) {
     return resultado.ids.filter((id) => id && id !== euMesmo);
 }
 
+// A pessoa é administradora do grupo? (confere pelo "RG" novo @lid e pelo número @c.us)
+async function ehAdminDoGrupo(grupoId, pessoaId, client) {
+    if (!pessoaId) return false;
+    return client.pupPage.evaluate((grupoId, pessoaId) => {
+        try {
+            const wid = window.require('WAWebWidFactory').createWid(grupoId);
+            const chat = window.require('WAWebCollections').Chat.get(wid);
+            if (!chat || !chat.groupMetadata) return false;
+            let toPn = null;
+            let toLid = null;
+            try { ({ toPn, toLid } = window.require('WAWebLidMigrationUtils')); } catch (e) { /* sem conversão */ }
+            const texto = (w) => (w && (w._serialized || w.$1)) || String(w);
+            const participantes = chat.groupMetadata.participants;
+            const lista = typeof participantes.getModelsArray === 'function'
+                ? participantes.getModelsArray()
+                : Array.from(participantes || []);
+            return lista.some((p) => {
+                const jeitos = [texto(p.id)];
+                try { if (toPn && toPn(p.id)) jeitos.push(texto(toPn(p.id))); } catch (e) { /* ignora */ }
+                try { if (toLid && toLid(p.id)) jeitos.push(texto(toLid(p.id))); } catch (e) { /* ignora */ }
+                return jeitos.includes(pessoaId) && (p.isAdmin || p.isSuperAdmin);
+            });
+        } catch (e) {
+            return false;
+        }
+    }, grupoId, pessoaId);
+}
+
 // Quem mandou a mensagem
 function autorDe(msg, client) {
     return idDe(msg.author) || idDe(client.info && client.info.wid);
+}
+
+// O bot tem dois "RGs": o do número (@c.us) e o novo (@lid). Quando alguém
+// marca o bot, pode vir qualquer um dos dois, então guardamos ambos.
+let idsDoBot = null;
+async function ehOBot(id, client) {
+    if (!id) return false;
+    if (!idsDoBot) {
+        try {
+            // Pergunta direto ao WhatsApp Web: "qual é o meu número e o meu @lid?"
+            const ids = await client.pupPage.evaluate(() => {
+                const eu = window.require('WAWebUserPrefsMeUser');
+                const texto = (w) => (w ? w._serialized || w.$1 || String(w) : null);
+                return [texto(eu.getMaybeMePnUser()), texto(eu.getMaybeMeLidUser())];
+            });
+            idsDoBot = new Set([idDe(client.info && client.info.wid), ...ids].filter(Boolean));
+            console.log(`🤖 Meus RGs no WhatsApp: ${[...idsDoBot].join(' e ')}`);
+        } catch (erro) {
+            // Não guarda nada: tenta de novo na próxima vez
+            console.error('Não consegui descobrir o @lid do bot:', erro.message);
+            return id === idDe(client.info && client.info.wid);
+        }
+    }
+    return idsDoBot.has(id);
+}
+
+// ---------- Foto de perfil ----------
+// O client.getProfilePicUrl da biblioteca primeiro tenta abrir o CHAT com a
+// pessoa e só depois pede a foto. Se o bot nunca conversou com ela no privado
+// (ou o "RG" é do tipo @lid), essa primeira parte falha e a foto nunca vem.
+// Aqui pedimos a foto direto, tentando de vários jeitos.
+// Devolve o endereço (link) da foto, ou null se não tiver / estiver escondida.
+async function linkDaFotoDePerfil(client, pessoaId) {
+    const resultado = await client.pupPage.evaluate(async (pessoaId) => {
+        const erros = [];
+        const wids = [];
+        try {
+            const wid = window.require('WAWebWidFactory').createWid(pessoaId);
+            wids.push(wid);
+            // Se for @lid, tenta também pelo número de telefone (e vice-versa)
+            try {
+                const conv = window.require('WAWebLidMigrationUtils');
+                const outro = pessoaId.endsWith('@lid') ? conv.toPn(wid) : conv.toLid(wid);
+                if (outro) wids.push(outro);
+            } catch (e) { /* sem conversão, segue só com o primeiro */ }
+        } catch (e) {
+            return { erros: [`createWid: ${e.message}`] };
+        }
+
+        const link = (r) => r && (r.eurl || r.imgFull || r.img) || null;
+        for (const wid of wids) {
+            // Jeito 1: pergunta direto ao servidor do WhatsApp
+            try {
+                const r = await window.require('WAWebContactProfilePicThumbBridge').requestProfilePicFromServer(wid);
+                if (link(r)) return { url: link(r) };
+            } catch (e) { erros.push(`servidor: ${e.name} ${e.message || ''}`); }
+            // Jeito 2: procura na "memória" de fotos do WhatsApp Web
+            try {
+                const m = await window.require('WAWebCollections').ProfilePicThumb.find(wid);
+                if (link(m)) return { url: link(m) };
+            } catch (e) { erros.push(`memória: ${e.name} ${e.message || ''}`); }
+        }
+        return { erros };
+    }, pessoaId);
+
+    if (resultado.url) return resultado.url;
+    if (resultado.erros && resultado.erros.length) console.log(`ℹ️ Sem foto de ${pessoaId}: ${resultado.erros.join(' | ')}`);
+    return null;
 }
 
 // ---------- Anti-spam compartilhado ----------
@@ -119,7 +215,8 @@ function podeResponder(grupoId) {
 // Algumas funções precisam lembrar das coisas mesmo depois de reiniciar o bot
 // (aniversários, contagem de mensagens). Guardamos em arquivos .json na pasta "dados".
 // JSON é um formato de texto para guardar listas e objetos.
-const PASTA_DADOS = path.join(__dirname, 'dados');
+// (testes podem usar outra pasta com a variável PASTA_DADOS, para nunca mexer nos dados de verdade)
+const PASTA_DADOS = process.env.PASTA_DADOS || path.join(__dirname, 'dados');
 
 function lerDados(nome, padrao) {
     try {
@@ -138,8 +235,29 @@ function salvarDados(nome, dados) {
     }
 }
 
+// Mensagem mandada pelo próprio celular do bot: o WhatsApp põe o número do bot em "from"
+// e o grupo em "to". Aqui a gente devolve a mensagem com "from" = grupo, igual às dos outros.
+function comoMensagemDeGrupo(msg) {
+    if (!msg.fromMe || !msg.to) return msg;
+    return new Proxy(msg, {
+        get(alvo, chave) {
+            if (chave === 'from') return alvo.to;
+            if (chave === 'author') return alvo.author || alvo.from;
+            const valor = alvo[chave];
+            return typeof valor === 'function' ? valor.bind(alvo) : valor;
+        },
+    });
+}
+
+// 🎄 Evento de Natal: de 24 a 26 de dezembro (horário de Brasília)
+function ehNatal() {
+    const d = new Date(Date.now() - 3 * 3600000);
+    return d.getUTCMonth() === 11 && d.getUTCDate() >= 24 && d.getUTCDate() <= 26;
+}
+
 module.exports = {
-    idDe, numero, marcar, sortear, esperar, hoje,
+    ehNatal,
+    comoMensagemDeGrupo, idDe, numero, marcar, sortear, esperar, hoje,
     sorteioDoDia, sortearDoDia, embaralharDoDia, barra,
-    membrosDoGrupo, autorDe, podeResponder, lerDados, salvarDados,
+    membrosDoGrupo, ehAdminDoGrupo, autorDe, ehOBot, podeResponder, lerDados, salvarDados, linkDaFotoDePerfil,
 };

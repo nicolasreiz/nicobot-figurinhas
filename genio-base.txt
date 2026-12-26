@@ -1,0 +1,667 @@
+# GÊNIO: lista feita à mão (personagens, bichos, objetos, comidas, memes, famosos da internet)
+# Formato:  Nome | etiquetas separadas por espaço
+# Nomes iguais aos do Wikidata se juntam (as etiquetas somam). Pode editar à vontade.
+# As perguntas de cada etiqueta ficam no genio.js (PERGUNTAS).
+
+# ---------- POKÉMON ----------
+Pikachu | personagem anime game pokemon amarelo parece_animal poderes japones pequeno
+Charizard | personagem anime game pokemon vermelho laranja parece_animal poderes voa japones grande
+Mewtwo | personagem anime game pokemon roxo parece_animal poderes japones filme
+Squirtle | personagem anime game pokemon azul parece_animal aquatico japones pequeno
+Bulbasaur | personagem anime game pokemon verde parece_animal japones pequeno
+Eevee | personagem anime game pokemon marrom parece_animal japones pequeno
+Gengar | personagem anime game pokemon roxo poderes japones
+Snorlax | personagem anime game pokemon azul parece_animal japones grande
+Jigglypuff | personagem anime game pokemon rosa japones pequeno
+Lucario | personagem anime game pokemon azul parece_animal poderes japones
+Ash Ketchum | personagem anime pokemon homem japones crianca
+Equipe Rocket | personagem anime pokemon vilao japones
+
+# ---------- ANIME ----------
+Goku | personagem anime game homem poderes japones voa laranja
+Vegeta | personagem anime homem poderes japones voa azul vilao
+Gohan | personagem anime homem poderes japones voa
+Freeza | personagem anime vilao poderes japones branco roxo
+Naruto | personagem anime homem poderes japones laranja
+Sasuke | personagem anime homem poderes japones azul
+Kakashi | personagem anime homem poderes japones
+Itachi | personagem anime homem poderes japones vilao preto
+Luffy | personagem anime homem poderes japones vermelho
+Zoro | personagem anime homem japones verde
+Light Yagami | personagem anime homem japones vilao
+L (Death Note) | personagem anime homem japones branco
+Ryuk | personagem anime vilao japones preto poderes
+Eren Yeager | personagem anime homem japones poderes
+Levi Ackerman | personagem anime homem japones
+Tanjiro | personagem anime homem japones verde
+Nezuko | personagem anime mulher japones poderes rosa
+Gojo Satoru | personagem anime homem japones poderes branco
+Itadori Yuji | personagem anime homem japones poderes rosa
+Sukuna | personagem anime vilao japones poderes rosa
+Saitama | personagem anime homem japones poderes amarelo super_heroi
+Seiya | personagem anime homem japones poderes
+Sailor Moon | personagem anime mulher japones poderes super_heroi
+Doraemon | personagem anime japones azul robo
+Hello Kitty | personagem desenho japones branco parece_animal
+Totoro | personagem anime filme japones cinza parece_animal grande
+Edward Elric | personagem anime homem japones poderes vermelho
+Gon | personagem anime homem japones crianca poderes verde
+Deku | personagem anime homem japones poderes verde super_heroi
+Anya Forger | personagem anime mulher japones crianca poderes rosa
+Chainsaw Man | personagem anime homem japones poderes
+Hinata | personagem anime mulher japones poderes
+Mikasa | personagem anime mulher japones
+
+# ---------- GAMES ----------
+Mario | personagem game filme homem vermelho japones
+Luigi | personagem game homem verde japones
+Princesa Peach | personagem game mulher rosa princesa japones
+Bowser | personagem game vilao parece_animal grande japones verde
+Yoshi | personagem game verde parece_animal japones
+Link | personagem game homem verde japones
+Zelda | personagem game mulher princesa japones
+Sonic | personagem game desenho filme azul parece_animal japones
+Knuckles | personagem game vermelho parece_animal japones
+Kirby | personagem game rosa japones pequeno
+Pac-Man | personagem game amarelo japones
+Donkey Kong | personagem game parece_animal marrom japones grande
+Kratos | personagem game homem branco poderes
+Master Chief | personagem game homem verde
+Steve (Minecraft) | personagem game homem azul
+Creeper | personagem game verde vilao
+Enderman | personagem game preto vilao
+Lara Croft | personagem game filme mulher
+Freddy Fazbear | personagem game parece_animal vilao marrom robo
+Sans (Undertale) | personagem game branco
+Crash Bandicoot | personagem game laranja parece_animal
+Spyro | personagem game roxo parece_animal voa
+Tripulante do Among Us | personagem game vermelho
+Pou | personagem game marrom
+Sonic | personagem game azul
+Tails | personagem game amarelo laranja parece_animal voa
+Ryu (Street Fighter) | personagem game homem luta japones branco
+Scorpion (Mortal Kombat) | personagem game homem luta amarelo vilao poderes
+Ezio Auditore | personagem game homem branco
+Arthur Morgan | personagem game homem
+CJ (GTA San Andreas) | personagem game homem
+Geralt | personagem game homem branco poderes
+Pikachu Detetive | personagem filme pokemon amarelo parece_animal
+Peely (Fortnite) | personagem game amarelo
+Ellie (The Last of Us) | personagem game serie mulher
+Cuphead | personagem game vermelho
+
+# ---------- DISNEY / PIXAR ----------
+Mickey Mouse | personagem desenho disney parece_animal preto
+Minnie Mouse | personagem desenho disney parece_animal mulher rosa vermelho
+Pato Donald | personagem desenho disney parece_animal azul branco voa
+Pateta | personagem desenho disney parece_animal homem
+Simba | personagem desenho filme disney parece_animal amarelo
+Scar | personagem desenho filme disney parece_animal vilao marrom
+Timão e Pumba | personagem desenho filme disney parece_animal
+Elsa | personagem desenho filme disney mulher princesa poderes azul
+Anna (Frozen) | personagem desenho filme disney mulher princesa
+Olaf | personagem desenho filme disney branco
+Cinderela | personagem desenho filme disney mulher princesa azul
+Branca de Neve | personagem desenho filme disney mulher princesa
+Ariel | personagem desenho filme disney mulher princesa aquatico vermelho verde
+Bela | personagem desenho filme disney mulher princesa amarelo
+Fera | personagem desenho filme disney homem parece_animal grande
+Moana | personagem desenho filme disney mulher princesa
+Rapunzel | personagem desenho filme disney mulher princesa roxo
+Aladdin | personagem desenho filme disney homem
+Gênio da Lâmpada | personagem desenho filme disney azul poderes voa
+Jasmine | personagem desenho filme disney mulher princesa azul
+Mulan | personagem desenho filme disney mulher princesa
+Stitch | personagem desenho filme disney parece_animal azul
+Buzz Lightyear | personagem desenho filme disney homem branco roxo voa robo
+Woody | personagem desenho filme disney homem
+Nemo | personagem desenho filme disney parece_animal aquatico laranja pequeno
+Dory | personagem desenho filme disney parece_animal aquatico azul mulher
+Relâmpago McQueen | personagem desenho filme disney vermelho veiculo
+Mike Wazowski | personagem desenho filme disney verde
+Sulley | personagem desenho filme disney azul grande
+Wall-E | personagem desenho filme disney robo amarelo
+Ursinho Pooh | personagem desenho disney parece_animal amarelo
+Dumbo | personagem desenho filme disney parece_animal cinza voa
+Bambi | personagem desenho filme disney parece_animal marrom
+Tarzan | personagem desenho filme disney homem
+Pinóquio | personagem desenho filme disney homem crianca
+Peter Pan | personagem desenho filme disney homem crianca voa verde
+Sininho | personagem desenho filme disney mulher voa poderes pequeno verde
+Capitão Gancho | personagem desenho filme disney homem vilao vermelho
+Malévola | personagem desenho filme disney mulher vilao poderes preto
+Úrsula | personagem desenho filme disney mulher vilao poderes roxo aquatico
+Hércules | personagem desenho filme disney homem poderes
+Remy (Ratatouille) | personagem desenho filme disney parece_animal cinza pequeno
+Divertida Mente (Alegria) | personagem desenho filme disney mulher amarelo azul
+Encanto (Mirabel) | personagem desenho filme disney mulher
+
+# ---------- DESENHOS ----------
+Bob Esponja | personagem desenho amarelo aquatico
+Patrick Estrela | personagem desenho rosa aquatico
+Lula Molusco | personagem desenho azul aquatico
+Sr. Siriguejo | personagem desenho vermelho aquatico
+Plankton | personagem desenho verde vilao aquatico pequeno
+Homer Simpson | personagem desenho homem amarelo
+Bart Simpson | personagem desenho homem amarelo crianca
+Lisa Simpson | personagem desenho mulher amarelo crianca
+Marge Simpson | personagem desenho mulher amarelo azul
+Peter Griffin | personagem desenho homem
+Stewie Griffin | personagem desenho homem crianca vilao
+Rick Sanchez | personagem desenho homem azul
+Morty | personagem desenho homem amarelo crianca
+Scooby-Doo | personagem desenho filme parece_animal marrom
+Salsicha | personagem desenho homem verde
+Tom (Tom e Jerry) | personagem desenho parece_animal cinza azul
+Jerry (Tom e Jerry) | personagem desenho parece_animal marrom pequeno
+Pernalonga | personagem desenho parece_animal cinza
+Patolino | personagem desenho parece_animal preto voa
+Piu-Piu | personagem desenho parece_animal amarelo voa pequeno
+Frajola | personagem desenho parece_animal preto branco
+Papa-Léguas | personagem desenho parece_animal azul voa
+Coiote | personagem desenho parece_animal marrom vilao
+Pica-Pau | personagem desenho parece_animal vermelho azul voa
+Garfield | personagem desenho quadrinhos filme parece_animal laranja
+Snoopy | personagem desenho quadrinhos parece_animal branco
+Charlie Brown | personagem desenho quadrinhos homem crianca amarelo
+Popeye | personagem desenho homem
+Pantera Cor-de-Rosa | personagem desenho filme parece_animal rosa
+Fred Flintstone | personagem desenho homem laranja
+Johnny Bravo | personagem desenho homem amarelo preto
+Ben 10 | personagem desenho homem crianca poderes verde
+Dexter (Laboratório) | personagem desenho homem crianca
+Meninas Superpoderosas | personagem desenho mulher crianca poderes super_heroi voa rosa azul verde
+Coragem o Cão Covarde | personagem desenho parece_animal rosa
+Finn (Hora de Aventura) | personagem desenho homem crianca azul branco
+Jake (Hora de Aventura) | personagem desenho parece_animal amarelo poderes
+Gumball | personagem desenho parece_animal azul crianca
+Mordecai | personagem desenho parece_animal azul voa
+Phineas e Ferb | personagem desenho homem crianca
+Perry o Ornitorrinco | personagem desenho parece_animal verde azul
+Dora Aventureira | personagem desenho mulher crianca latino rosa
+Peppa Pig | personagem desenho parece_animal rosa crianca
+Bluey | personagem desenho parece_animal azul crianca
+Masha e o Urso | personagem desenho mulher crianca rosa
+Smurfs | personagem desenho filme azul pequeno
+Gru | personagem desenho filme homem vilao preto
+Minions | personagem desenho filme amarelo pequeno
+Po (Kung Fu Panda) | personagem desenho filme parece_animal branco preto luta
+Shrek | personagem desenho filme homem verde grande
+Burro do Shrek | personagem desenho filme parece_animal cinza
+Fiona | personagem desenho filme mulher princesa verde
+Gato de Botas | personagem desenho filme parece_animal laranja
+Scrat (Era do Gelo) | personagem desenho filme parece_animal marrom pequeno
+Sid (Era do Gelo) | personagem desenho filme parece_animal
+Tartarugas Ninja | personagem desenho filme parece_animal verde luta super_heroi
+Barbie | personagem filme mulher rosa
+Ken | personagem filme homem
+Galinha Pintadinha | personagem desenho brasileiro parece_animal azul voa
+Avatar Aang | personagem desenho homem crianca poderes laranja
+Ladybug (Miraculous) | personagem desenho mulher super_heroi vermelho preto
+Patati Patatá | personagem brasileiro homem
+
+# ---------- BRASIL / TURMA / FOLCLORE ----------
+Mônica | personagem quadrinhos desenho brasileiro mulher crianca vermelho
+Cebolinha | personagem quadrinhos desenho brasileiro homem crianca verde
+Cascão | personagem quadrinhos desenho brasileiro homem crianca amarelo
+Magali | personagem quadrinhos desenho brasileiro mulher crianca amarelo
+Chico Bento | personagem quadrinhos desenho brasileiro homem crianca
+Emília | personagem serie brasileiro mulher boneca
+Saci-Pererê | personagem folclore brasileiro homem vermelho poderes
+Cuca | personagem folclore brasileiro vilao verde poderes parece_animal
+Curupira | personagem folclore brasileiro homem poderes vermelho
+Iara | personagem folclore brasileiro mulher aquatico poderes
+Mula sem Cabeça | personagem folclore brasileiro parece_animal poderes
+Boitatá | personagem folclore brasileiro parece_animal poderes
+Boto-cor-de-rosa | personagem folclore brasileiro parece_animal rosa aquatico poderes
+Lobisomem | personagem folclore vilao poderes parece_animal
+Zé Gotinha | personagem brasileiro branco
+Nazaré Tedesco | personagem novela brasileiro mulher vilao meme
+Carminha | personagem novela brasileiro mulher vilao
+Félix (Amor à Vida) | personagem novela brasileiro homem vilao
+Odete Roitman | personagem novela brasileiro mulher vilao
+Didi Mocó | personagem serie filme brasileiro homem comediante
+Chaves | personagem serie latino homem crianca
+Chiquinha | personagem serie latino mulher crianca
+Quico | personagem serie latino homem crianca
+Seu Madruga | personagem serie latino homem
+Professor Girafales | personagem serie latino homem
+Dona Florinda | personagem serie latino mulher
+Chapolin Colorado | personagem serie latino homem super_heroi vermelho
+Capitão Nascimento | personagem filme brasileiro homem militar
+Zé Pequeno | personagem filme brasileiro homem vilao
+
+# ---------- SUPER-HERÓIS E VILÕES ----------
+Homem-Aranha | personagem quadrinhos filme desenho homem super_heroi poderes vermelho azul
+Batman | personagem quadrinhos filme desenho homem super_heroi preto
+Superman | personagem quadrinhos filme homem super_heroi poderes voa azul vermelho
+Mulher-Maravilha | personagem quadrinhos filme mulher super_heroi poderes
+Homem de Ferro | personagem quadrinhos filme homem super_heroi voa vermelho amarelo robo
+Capitão América | personagem quadrinhos filme homem super_heroi azul
+Thor | personagem quadrinhos filme homem super_heroi poderes voa
+Hulk | personagem quadrinhos filme homem super_heroi poderes verde grande
+Viúva Negra | personagem quadrinhos filme mulher super_heroi preto
+Pantera Negra | personagem quadrinhos filme homem super_heroi preto
+Wolverine | personagem quadrinhos filme homem super_heroi poderes amarelo
+Deadpool | personagem quadrinhos filme homem super_heroi poderes vermelho
+Flash | personagem quadrinhos filme homem super_heroi poderes vermelho
+Aquaman | personagem quadrinhos filme homem super_heroi poderes aquatico
+Doutor Estranho | personagem quadrinhos filme homem super_heroi poderes vermelho
+Groot | personagem quadrinhos filme marrom super_heroi grande
+Coringa | personagem quadrinhos filme homem vilao roxo verde
+Thanos | personagem quadrinhos filme homem vilao poderes roxo grande
+Loki | personagem quadrinhos filme homem vilao poderes verde
+Venom | personagem quadrinhos filme vilao poderes preto
+Magneto | personagem quadrinhos filme homem vilao poderes vermelho
+Arlequina | personagem quadrinhos filme mulher vilao vermelho azul
+Lanterna Verde | personagem quadrinhos filme homem super_heroi poderes voa verde
+Robin | personagem quadrinhos filme homem super_heroi vermelho verde
+Capitã Marvel | personagem quadrinhos filme mulher super_heroi poderes voa azul vermelho
+Homem-Formiga | personagem quadrinhos filme homem super_heroi poderes pequeno vermelho
+Feiticeira Escarlate | personagem quadrinhos filme mulher super_heroi poderes vermelho
+Superman Bizarro | personagem quadrinhos vilao
+
+# ---------- FILMES E SÉRIES ----------
+Harry Potter | personagem filme homem poderes
+Hermione Granger | personagem filme mulher poderes
+Rony Weasley | personagem filme homem poderes
+Voldemort | personagem filme homem vilao poderes
+Dumbledore | personagem filme homem poderes
+Hagrid | personagem filme homem grande
+Darth Vader | personagem filme homem vilao poderes preto
+Luke Skywalker | personagem filme homem poderes
+Yoda | personagem filme verde pequeno poderes
+Chewbacca | personagem filme parece_animal marrom grande
+R2-D2 | personagem filme robo branco azul pequeno
+Grogu (Baby Yoda) | personagem serie verde pequeno poderes
+Gandalf | personagem filme homem poderes cinza branco
+Frodo | personagem filme homem pequeno
+Gollum | personagem filme vilao pequeno
+Jack Sparrow | personagem filme homem
+James Bond | personagem filme homem
+Rocky Balboa | personagem filme homem luta
+Indiana Jones | personagem filme homem
+Exterminador do Futuro | personagem filme robo vilao homem
+Jason Voorhees | personagem filme vilao terror homem
+Freddy Krueger | personagem filme vilao terror homem poderes
+Chucky | personagem filme vilao terror boneca pequeno
+Annabelle | personagem filme vilao terror boneca mulher
+Pennywise (It) | personagem filme vilao terror poderes branco
+Michael Myers | personagem filme vilao terror homem
+Ghostface (Pânico) | personagem filme vilao terror preto branco
+Samara (O Chamado) | personagem filme vilao terror mulher poderes
+Wandinha Addams | personagem serie filme mulher preto
+Eleven (Stranger Things) | personagem serie mulher crianca poderes
+Walter White | personagem serie homem vilao
+Sherlock Holmes | personagem filme serie homem
+Professor (La Casa de Papel) | personagem serie homem
+Jon Snow | personagem serie homem
+Daenerys Targaryen | personagem serie mulher princesa
+Rick Grimes | personagem serie homem
+Michael Scott | personagem serie homem comediante
+Sheldon Cooper | personagem serie homem
+Chandler Bing | personagem serie homem
+Forrest Gump | personagem filme homem
+King Kong | personagem filme parece_animal grande preto
+Godzilla | personagem filme parece_animal grande vilao verde
+E.T. | personagem filme marrom pequeno
+Predador | personagem filme vilao
+Alien | personagem filme vilao preto terror
+Drácula | personagem filme vilao poderes terror homem preto
+Frankenstein | personagem filme vilao terror homem verde grande
+Múmia | personagem filme vilao terror branco
+Zumbi | personagem filme serie vilao terror
+Papai Noel | personagem homem vermelho branco voa
+Coelhinho da Páscoa | personagem parece_animal branco
+Fada do Dente | personagem mulher voa poderes pequeno
+Grinch | personagem filme vilao verde
+Ronald McDonald | personagem homem vermelho amarelo
+Paddington | personagem filme parece_animal marrom
+Willy Wonka | personagem filme homem roxo
+John Wick | personagem filme homem preto
+Mestre dos Magos | personagem desenho homem poderes pequeno
+
+# ---------- MEMES ----------
+Labubu | personagem meme pequeno marrom
+Skibidi Toilet | personagem meme
+Nyan Cat | personagem meme parece_animal rosa voa
+Doge | meme parece_animal amarelo
+Gato Chorando | meme parece_animal
+Tung Tung Tung Sahur | personagem meme marrom
+Tralalero Tralala | personagem meme parece_animal aquatico azul
+Bombardiro Crocodilo | personagem meme parece_animal verde voa
+Capivara Meme | meme parece_animal marrom
+Grávida de Taubaté | real mulher brasileiro meme
+Inês Brasil | real mulher brasileiro meme cantor
+Nazaré Confusa | personagem meme brasileiro mulher novela
+Rick Roll | meme real homem cantor britanico
+Chapolin Sincero | meme personagem latino
+
+# ---------- ANIMAIS ----------
+Cachorro | animal mamifero domestico quatro_patas parece_animal
+Gato | animal mamifero domestico quatro_patas parece_animal pequeno
+Cavalo | animal mamifero fazenda quatro_patas grande parece_animal
+Vaca | animal mamifero fazenda quatro_patas grande pintado branco preto parece_animal
+Porco | animal mamifero fazenda quatro_patas rosa parece_animal
+Galinha | animal ave fazenda parece_animal branco
+Pato | animal ave fazenda aquatico voa parece_animal
+Ovelha | animal mamifero fazenda quatro_patas branco parece_animal
+Cabra | animal mamifero fazenda quatro_patas parece_animal
+Coelho | animal mamifero domestico quatro_patas pequeno branco parece_animal
+Hamster | animal mamifero domestico quatro_patas pequeno parece_animal
+Rato | animal mamifero quatro_patas pequeno cinza parece_animal
+Papagaio | animal ave domestico voa verde parece_animal
+Pombo | animal ave voa cinza parece_animal
+Coruja | animal ave voa marrom parece_animal
+Águia | animal ave voa marrom perigoso parece_animal
+Pinguim | animal ave aquatico preto branco parece_animal
+Avestruz | animal ave grande parece_animal
+Flamingo | animal ave voa rosa aquatico parece_animal
+Tucano | animal ave voa preto laranja brasileiro parece_animal
+Arara | animal ave voa vermelho azul brasileiro parece_animal
+Beija-flor | animal ave voa pequeno verde parece_animal
+Leão | animal mamifero quatro_patas grande perigoso amarelo parece_animal africano
+Tigre | animal mamifero quatro_patas grande perigoso laranja pintado parece_animal asiatico
+Onça-pintada | animal mamifero quatro_patas grande perigoso amarelo pintado brasileiro parece_animal
+Guepardo | animal mamifero quatro_patas perigoso amarelo pintado parece_animal africano
+Elefante | animal mamifero quatro_patas grande cinza parece_animal africano
+Girafa | animal mamifero quatro_patas grande amarelo pintado parece_animal africano
+Zebra | animal mamifero quatro_patas grande pintado preto branco parece_animal africano
+Hipopótamo | animal mamifero quatro_patas grande perigoso cinza aquatico parece_animal africano
+Rinoceronte | animal mamifero quatro_patas grande perigoso cinza parece_animal africano
+Gorila | animal mamifero grande preto parece_animal africano
+Macaco | animal mamifero marrom parece_animal
+Urso | animal mamifero quatro_patas grande perigoso marrom parece_animal
+Panda | animal mamifero quatro_patas grande preto branco parece_animal asiatico
+Urso-polar | animal mamifero quatro_patas grande perigoso branco parece_animal
+Lobo | animal mamifero quatro_patas perigoso cinza parece_animal
+Raposa | animal mamifero quatro_patas laranja parece_animal
+Capivara | animal mamifero quatro_patas marrom aquatico brasileiro parece_animal
+Bicho-preguiça | animal mamifero marrom brasileiro parece_animal
+Tamanduá | animal mamifero quatro_patas brasileiro parece_animal
+Tatu | animal mamifero quatro_patas pequeno brasileiro parece_animal
+Mico-leão-dourado | animal mamifero pequeno laranja brasileiro parece_animal
+Canguru | animal mamifero marrom parece_animal
+Coala | animal mamifero cinza parece_animal
+Camelo | animal mamifero quatro_patas grande amarelo parece_animal
+Morcego | animal mamifero voa preto parece_animal
+Baleia | animal mamifero aquatico grande azul parece_animal
+Golfinho | animal mamifero aquatico cinza parece_animal
+Tubarão | animal peixe aquatico grande perigoso cinza parece_animal
+Peixe | animal peixe aquatico pequeno parece_animal
+Polvo | animal aquatico roxo parece_animal
+Água-viva | animal aquatico perigoso parece_animal
+Cavalo-marinho | animal peixe aquatico pequeno parece_animal
+Tartaruga | animal reptil aquatico quatro_patas verde parece_animal
+Jacaré | animal reptil aquatico quatro_patas perigoso verde parece_animal
+Cobra | animal reptil perigoso verde parece_animal
+Sapo | animal aquatico quatro_patas verde pequeno parece_animal
+Lagartixa | animal reptil quatro_patas pequeno parece_animal
+Camaleão | animal reptil quatro_patas verde parece_animal
+Dinossauro | animal reptil grande perigoso verde parece_animal
+Abelha | animal inseto voa amarelo preto pequeno perigoso parece_animal
+Formiga | animal inseto pequeno preto parece_animal
+Borboleta | animal inseto voa pequeno parece_animal
+Barata | animal inseto pequeno marrom voa parece_animal
+Mosquito | animal inseto voa pequeno parece_animal
+Aranha | animal inseto pequeno preto perigoso parece_animal
+Escorpião | animal inseto pequeno perigoso parece_animal
+Joaninha | animal inseto voa pequeno vermelho pintado parece_animal
+Minhoca | animal pequeno rosa parece_animal
+Caracol | animal pequeno parece_animal
+Caranguejo | animal aquatico vermelho pequeno parece_animal
+Esquilo | animal mamifero quatro_patas pequeno marrom parece_animal
+Ornitorrinco | animal mamifero aquatico quatro_patas marrom parece_animal
+Peixe-palhaço | animal peixe aquatico laranja pequeno pintado parece_animal
+
+# ---------- OBJETOS ----------
+Celular | objeto eletronico pequeno preto
+Computador | objeto eletronico casa
+Notebook | objeto eletronico escola
+Televisão | objeto eletronico casa preto
+Geladeira | objeto eletronico cozinha casa grande branco
+Fogão | objeto cozinha casa
+Micro-ondas | objeto eletronico cozinha casa
+Liquidificador | objeto eletronico cozinha
+Ventilador | objeto eletronico casa
+Ar-condicionado | objeto eletronico casa branco
+Máquina de lavar | objeto eletronico casa grande branco
+Controle remoto | objeto eletronico casa pequeno preto
+Videogame | objeto eletronico casa preto game
+Fone de ouvido | objeto eletronico pequeno musica
+Relógio | objeto pequeno roupa
+Óculos | objeto pequeno roupa
+Guarda-chuva | objeto
+Cadeira | objeto casa
+Mesa | objeto casa
+Cama | objeto casa grande
+Sofá | objeto casa grande
+Travesseiro | objeto casa branco
+Espelho | objeto casa
+Vaso sanitário | objeto casa branco
+Chuveiro | objeto casa
+Escova de dente | objeto casa pequeno
+Tesoura | objeto escola pequeno
+Faca | objeto cozinha pequeno perigoso
+Garfo | objeto cozinha pequeno
+Colher | objeto cozinha pequeno
+Panela | objeto cozinha
+Copo | objeto cozinha pequeno
+Caneta | objeto escola pequeno azul
+Lápis | objeto escola pequeno amarelo
+Borracha | objeto escola pequeno branco
+Caderno | objeto escola
+Livro | objeto escola
+Mochila | objeto escola roupa
+Bola de futebol | objeto esporte futebol branco preto
+Bicicleta | objeto veiculo esporte
+Carro | objeto veiculo grande
+Moto | objeto veiculo
+Ônibus | objeto veiculo grande
+Avião | objeto veiculo voa grande branco
+Helicóptero | objeto veiculo voa grande
+Navio | objeto veiculo aquatico grande
+Trem | objeto veiculo grande
+Skate | objeto veiculo esporte
+Foguete | objeto veiculo voa grande branco
+Violão | objeto musica marrom
+Guitarra | objeto musica eletronico
+Piano | objeto musica grande preto branco
+Bateria (instrumento) | objeto musica
+Microfone | objeto eletronico musica pequeno preto
+Câmera | objeto eletronico pequeno preto
+Chave | objeto pequeno
+Dinheiro | objeto pequeno verde
+Cartão de crédito | objeto pequeno
+Vela | objeto casa branco
+Lâmpada | objeto eletronico casa pequeno
+Martelo | objeto
+Tênis (calçado) | objeto roupa esporte
+Chinelo | objeto roupa brasileiro
+Boné | objeto roupa
+Camiseta | objeto roupa
+Calça jeans | objeto roupa azul
+Anel | objeto roupa pequeno amarelo
+Coroa | objeto roupa amarelo
+Espada | objeto perigoso
+Pipa | objeto voa brinquedo
+Balão | objeto voa
+Cubo mágico | objeto brinquedo pequeno
+Boneca | objeto brinquedo
+Ursinho de pelúcia | objeto brinquedo marrom
+Teclado | objeto eletronico
+Mouse | objeto eletronico pequeno
+Impressora | objeto eletronico
+Pen drive | objeto eletronico pequeno
+Vassoura | objeto casa
+Privada | objeto casa branco
+Bola de basquete | objeto esporte basquete laranja
+Raquete | objeto esporte tenis
+
+# ---------- COMIDAS E BEBIDAS ----------
+Pizza | comida salgado quente fastfood
+Hambúrguer | comida salgado quente fastfood
+Cachorro-quente | comida salgado quente fastfood
+Batata frita | comida salgado quente fastfood amarelo
+Coxinha | comida salgado quente brasileiro
+Pastel | comida salgado quente brasileiro
+Pão de queijo | comida salgado quente brasileiro amarelo
+Esfiha | comida salgado quente
+Brigadeiro | comida doce brasileiro marrom
+Feijoada | comida salgado quente brasileiro preto
+Arroz e feijão | comida salgado quente brasileiro
+Açaí | comida doce brasileiro roxo
+Tapioca | comida brasileiro branco
+Acarajé | comida salgado quente brasileiro
+Pamonha | comida brasileiro amarelo
+Paçoca | comida doce brasileiro marrom
+Pipoca | comida salgado
+Sorvete | comida doce
+Chocolate | comida doce marrom
+Bolo | comida doce
+Pudim | comida doce amarelo brasileiro
+Churrasco | comida salgado quente brasileiro
+Sushi | comida salgado japones
+Lasanha | comida salgado quente
+Macarrão | comida salgado quente
+Miojo | comida salgado quente
+Ovo | comida branco amarelo
+Pão francês | comida salgado
+Queijo | comida amarelo
+Nutella | comida doce marrom
+Biscoito recheado | comida doce
+Chiclete | comida doce rosa
+Leite | comida bebida branco
+Café | comida bebida quente preto
+Coca-Cola | comida bebida preto
+Guaraná | comida bebida brasileiro verde
+Suco de laranja | comida bebida laranja
+Cerveja | comida bebida alcool amarelo
+Caipirinha | comida bebida alcool brasileiro verde
+Vinho | comida bebida alcool roxo
+Água | comida bebida
+Maçã | comida fruta doce vermelho
+Banana | comida fruta doce amarelo
+Laranja (fruta) | comida fruta laranja
+Morango | comida fruta doce vermelho pequeno
+Melancia | comida fruta doce verde vermelho grande
+Abacaxi | comida fruta amarelo
+Uva | comida fruta doce roxo pequeno
+Limão | comida fruta verde pequeno
+Manga | comida fruta doce amarelo
+Abacate | comida fruta verde
+Coco | comida fruta marrom
+Tomate | comida vermelho
+Cenoura | comida laranja
+Alface | comida verde
+Batata | comida marrom
+Cebola | comida
+Pão com mortadela | comida salgado brasileiro
+
+# ---------- FAMOSOS BRASILEIROS (mais etiquetas que o Wikidata dá) ----------
+Neymar | real homem brasileiro futebol esporte depois1980
+Pelé | real homem brasileiro futebol esporte morto velho
+Ronaldo Fenômeno | real homem brasileiro futebol esporte
+Ronaldinho Gaúcho | real homem brasileiro futebol esporte depois1980 meme
+Romário | real homem brasileiro futebol esporte politico
+Vinícius Júnior | real homem brasileiro futebol esporte depois1980 novo
+Gabigol | real homem brasileiro futebol esporte depois1980 novo
+Endrick | real homem brasileiro futebol esporte depois1980 novo
+Kaká | real homem brasileiro futebol esporte depois1980
+Casimiro | real homem brasileiro youtuber depois1980
+Felipe Neto | real homem brasileiro youtuber influencer depois1980
+Luccas Neto | real homem brasileiro youtuber influencer depois1980
+Whindersson Nunes | real homem brasileiro youtuber comediante depois1980
+Gaulês | real homem brasileiro youtuber
+Alanzoka | real homem brasileiro youtuber depois1980
+Cellbit | real homem brasileiro youtuber depois1980
+Enaldinho | real homem brasileiro youtuber depois1980 novo
+Rezendeevil | real homem brasileiro youtuber depois1980
+AuthenticGames | real homem brasileiro youtuber depois1980
+Nobru | real homem brasileiro youtuber depois1980 novo
+Virginia Fonseca | real mulher brasileiro influencer depois1980 novo
+Carlinhos Maia | real homem brasileiro influencer comediante depois1980
+Jojo Todynho | real mulher brasileiro influencer cantor funk depois1980 bbb
+Gkay | real mulher brasileiro influencer comediante depois1980
+Boca Rosa | real mulher brasileiro influencer depois1980 bbb
+Anitta | real mulher brasileiro cantor musica funk depois1980
+Ludmilla | real mulher brasileiro cantor musica funk depois1980
+Pabllo Vittar | real homem brasileiro cantor musica depois1980
+Gusttavo Lima | real homem brasileiro cantor musica sertanejo depois1980
+Marília Mendonça | real mulher brasileiro cantor musica sertanejo morto depois1980
+Luan Santana | real homem brasileiro cantor musica sertanejo depois1980
+Wesley Safadão | real homem brasileiro cantor musica depois1980
+Ana Castela | real mulher brasileiro cantor musica sertanejo depois1980 novo
+Ivete Sangalo | real mulher brasileiro cantor musica apresentador
+Xuxa | real mulher brasileiro apresentador cantor
+Faustão | real homem brasileiro apresentador
+Silvio Santos | real homem brasileiro apresentador empresario morto velho
+Luciano Huck | real homem brasileiro apresentador
+Ana Maria Braga | real mulher brasileiro apresentador velho
+Galvão Bueno | real homem brasileiro jornalista apresentador velho
+Ratinho | real homem brasileiro apresentador
+Datena | real homem brasileiro apresentador jornalista
+Tadeu Schmidt | real homem brasileiro apresentador jornalista bbb
+Juliette | real mulher brasileiro bbb cantor depois1980
+Gil do Vigor | real homem brasileiro bbb depois1980
+Davi Brito | real homem brasileiro bbb depois1980 novo
+Karol Conká | real mulher brasileiro bbb cantor rapper musica depois1980
+Grazi Massafera | real mulher brasileiro bbb ator
+Lula | real homem brasileiro politico presidente velho
+Luiz Inácio Lula da Silva | real homem brasileiro politico presidente velho
+Jair Bolsonaro | real homem brasileiro politico presidente militar
+Dilma Rousseff | real mulher brasileiro politico presidente velho
+Fernando Henrique Cardoso | real homem brasileiro politico presidente velho
+Alexandre de Moraes | real homem brasileiro direito
+Pablo Marçal | real homem brasileiro politico influencer empresario
+Tiririca | real homem brasileiro politico comediante
+Ayrton Senna | real homem brasileiro automobilismo esporte morto
+Rubens Barrichello | real homem brasileiro automobilismo esporte
+Anderson Silva | real homem brasileiro luta esporte
+Popó | real homem brasileiro luta esporte
+Rayssa Leal | real mulher brasileiro esporte depois1980 novo
+Rebeca Andrade | real mulher brasileiro esporte depois1980 novo
+Gabriel Medina | real homem brasileiro esporte depois1980
+Marta | real mulher brasileiro futebol esporte depois1980
+Mano Brown | real homem brasileiro cantor rapper musica
+MC Kevinho | real homem brasileiro cantor funk musica depois1980 novo
+MC Poze do Rodo | real homem brasileiro cantor funk musica depois1980 novo
+MC Daniel | real homem brasileiro cantor funk musica depois1980 novo
+Matuê | real homem brasileiro cantor rapper musica depois1980
+Filipe Ret | real homem brasileiro cantor rapper musica depois1980
+L7nnon | real homem brasileiro cantor rapper musica depois1980
+Xamã | real homem brasileiro cantor rapper musica depois1980
+Mc Pipokinha | real mulher brasileiro cantor funk musica depois1980 novo
+Valesca Popozuda | real mulher brasileiro cantor funk musica
+Mr. Catra | real homem brasileiro cantor funk musica morto
+Roberto Carlos | real homem brasileiro cantor musica velho
+Caetano Veloso | real homem brasileiro cantor musica velho
+Gilberto Gil | real homem brasileiro cantor musica politico velho
+Chico Buarque | real homem brasileiro cantor musica escritor velho
+Tim Maia | real homem brasileiro cantor musica morto velho
+Cazuza | real homem brasileiro cantor musica morto
+Raul Seixas | real homem brasileiro cantor musica morto velho
+Rita Lee | real mulher brasileiro cantor musica morto velho
+Renato Russo | real homem brasileiro cantor musica morto
+Zeca Pagodinho | real homem brasileiro cantor musica
+Seu Jorge | real homem brasileiro cantor musica ator
+Joelma | real mulher brasileiro cantor musica
+Gretchen | real mulher brasileiro cantor musica meme
+Supla | real homem brasileiro cantor musica
+Fábio Porchat | real homem brasileiro comediante ator apresentador depois1980
+Paulo Gustavo | real homem brasileiro comediante ator morto
+Tatá Werneck | real mulher brasileiro comediante ator apresentador depois1980
+Renato Aragão | real homem brasileiro comediante ator velho
+Tite | real homem brasileiro futebol tecnico
+Abel Ferreira | real homem portugues europeu futebol tecnico
+Paulo Coelho | real homem brasileiro escritor velho
+Machado de Assis | real homem brasileiro escritor morto velho antes1900
+Santos Dumont | real homem brasileiro ciencia morto velho antes1900
+Tiradentes | real homem brasileiro morto velho antes1900 militar
+Dom Pedro II | real homem brasileiro rei morto velho antes1900
+Princesa Isabel | real mulher brasileiro rei morto velho antes1900
+Getúlio Vargas | real homem brasileiro politico presidente morto velho antes1900
+Chico Xavier | real homem brasileiro religioso morto velho
+Edir Macedo | real homem brasileiro religioso empresario velho
+Padre Marcelo Rossi | real homem brasileiro religioso cantor
+Mamonas Assassinas | real homem brasileiro musica morto

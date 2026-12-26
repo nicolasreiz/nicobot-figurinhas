@@ -3,3 +3,14 @@ node_modules/
 .wwebjs_cache/
 figurinhas-coletadas/
 dados/
+vozes/
+chave-ia.txt
+chave-groq.txt
+chave-cerebras.txt
+chave-mistral.txt
+chave-github.txt
+qr.png
+parear.txt
+chave-*.txt
+sistema/
+*.zip

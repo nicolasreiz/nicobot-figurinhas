@@ -12,7 +12,10 @@
 //  !julgamento @pessoa        → tribunal com crime absurdo e sentença
 //  !oraculo <pergunta>        → o oráculo responde sim, não ou talvez
 //  !preco @pessoa             → quanto a pessoa vale no mercado
-//  !sorteio [2]               → sorteio DE VERDADE entre os membros
+//  !sorteio [2] [prêmio]      → sorteio DE VERDADE entre os membros
+//  !humano [@pessoa]          → teste de humanidade (o bot jura que é robô)
+//  !escolha a ou b ou c       → o bot escolhe uma das opções
+//  !conselho                  → conselho absurdo do dia
 //  !brincadeiras              → mostra esta lista no WhatsApp
 //
 //  O DIFERENCIAL: a maioria dos resultados é "do dia". Se pedirem o
@@ -27,9 +30,41 @@
 
 const {
     idDe, marcar, sortear, esperar, sorteioDoDia, sortearDoDia, embaralharDoDia,
-    barra, membrosDoGrupo, autorDe, podeResponder,
+    barra, membrosDoGrupo, autorDe, ehOBot, podeResponder,
 } = require('./util');
 const { consertarId } = require('./midia');
+
+// ---------- Quando usam a brincadeira CONTRA O PRÓPRIO BOT ----------
+// O bot sempre se sai bem (claro). Pode adicionar mais frases em cada lista.
+const BOT_DETECTOR = [
+    'Eu sou um robô. Acha que eu minto? *Jamais.* 🤖',
+    'Fui programado para dizer a verdade. Diferente de certas pessoas desse grupo 👀',
+    'Detector analisou o próprio criador do detector. Resultado: *perfeito* ✨',
+    'Robôs não mentem. No máximo dão um erro 404 na verdade.',
+    'Desconfiar de mim? Eu que sei quem apaga mensagem aqui 🗿',
+];
+const BOT_JULGAMENTO = [
+    'O réu também é o juiz. Caso encerrado. 🕊️ *INOCENTE!*',
+    'Após 0,3 segundos de deliberação, o tribunal (eu) decidiu: *INOCENTE!* 🤖',
+    'Processar o bot? O processo deu tela azul. 🔨 *INOCENTE!*',
+];
+const BOT_DUELO = [
+    'desligou o wi-fi do adversário',
+    'baixou uma atualização de força',
+    'usou o golpe proibido: *Ctrl+Alt+Del*',
+    'chamou 200 figurinhas da coleção para lutar junto',
+];
+const BOT_PRECO = [
+    'não tem preço. Mas aceita elogios via Pix 💸',
+    'vale mais que todo mundo desse grupo junto (é só matemática)',
+    'é *inestimável*. O sistema travou tentando calcular.',
+];
+const BOT_MATCH = [
+    '🤖💖 Meu coração de robô ama todos os humanos! Até os que esquecem de responder no grupo.',
+    '💾❤️ Amor salvo na memória para sempre. Nem formatando apaga.',
+    '🔋💘 Só de ser marcado, minha bateria foi a 100%!',
+    '🤖 Fui programado para fazer figurinhas, mas aprendi a amar vocês.',
+];
 
 // ---------- Configurações ----------
 const LIGADO = true;
@@ -165,6 +200,11 @@ async function match(msg, client, mencionados) {
     }
     pessoas = pessoas.slice(0, MAX_PESSOAS);
 
+    // Alguém tentou dar match com o bot?
+    for (const p of pessoas) {
+        if (await ehOBot(p, client)) return msg.reply(`💘 *MATCH* 💘\n\n${barra(100)}💥 *1.000.000%*\n${sortear(BOT_MATCH)}`);
+    }
+
     // Ordena para a ordem não importar: "A com B" dá o mesmo que "B com A"
     const p = Math.round(sorteioDoDia(`match|${[...pessoas].sort().join('+')}`) * 100);
     const titulo = pessoas.length === 2 ? 'MATCH' : `MATCH DO ${NOMES_CASAL[pessoas.length]}`;
@@ -216,24 +256,55 @@ async function quem(msg, client, resto) {
     return msg.reply(`🔮 *Quem ${pergunta}*\n\nCom certeza é ${marcar(escolhido)} 👀`, undefined, { mentions: [escolhido] });
 }
 
+// O título usa o texto do jeito que a pessoa escreveu:
+//   !ranking atrasados        → RANKING: atrasados
+//   !ranking quem mais dorme  → RANKING: quem mais dorme
 async function ranking(msg, client, resto) {
-    if (!resto) return msg.reply('🏆 Use assim: *!ranking atrasados*');
+    if (!resto) return msg.reply('🏆 Use assim: *!ranking mais atrasados* ou *!ranking quem mais dorme*');
     const membros = await membrosDoGrupo(msg.from, client);
     if (membros.length === 0) return;
 
-    const top = embaralharDoDia(membros, `ranking|${msg.from}|${resto.toLowerCase()}`).slice(0, 3);
+    const semente = `ranking|${msg.from}|${resto.toLowerCase()}`;
+    const top = embaralharDoDia(membros, semente).slice(0, 3);
+    // Porcentagens do dia, sempre do maior para o menor (1º lugar > 2º > 3º)
+    const notas = top
+        .map((id) => 60 + Math.round(sorteioDoDia(`${semente}|${id}`) * 40))
+        .sort((a, b) => b - a);
     const medalhas = ['🥇', '🥈', '🥉'];
-    const linhas = top.map((id, i) => `${medalhas[i]} ${marcar(id)}`).join('\n');
-    return msg.reply(`🏆 *RANKING: mais ${resto}* 🏆\n\n${linhas}`, undefined, { mentions: top });
+    const linhas = top.map((id, i) => `${medalhas[i]} ${marcar(id)} — *${notas[i]}%*`).join('\n');
+    return msg.reply(`🏆 *RANKING* 🏆\n_${resto}_\n\n${linhas}`, undefined, { mentions: top });
 }
 
+// Comentário e emoji de acordo com a porcentagem (deixa o resultado mais "impactante")
+const FAIXAS_NIVEL = [
+    [100, '💯', 'NÍVEL MÁXIMO! O medidor *quebrou* 💥'],
+    [86, '🔥', 'ALTÍSSIMO! Não tem pra ninguém'],
+    [61, '😳', 'Alto! Tá ficando sério isso'],
+    [31, '😐', 'Na média. Nada demais.'],
+    [11, '🥶', 'Baixinho... bem baixinho'],
+    [0, '💀', 'Zerado. Nem existe.'],
+];
+
+// Mantém a frase do jeito que a pessoa escreveu, com a @ no lugar certo:
+//   !nivel felicidade de @fulano comendo chocolate
+//   → Nível de felicidade de @fulano comendo chocolate
+// Sem @ na frase, coloca "de @pessoa" no final.
 async function nivel(msg, client, resto, mencionados) {
-    const coisa = resto.replace(/@\S+/g, '').trim(); // tira as menções do texto
-    if (!coisa) return msg.reply('📊 Use assim: *!nivel preguiça @pessoa* (sem @ mede você)');
+    const coisa = resto.replace(/@\S+/g, '').replace(/\s+/g, ' ').trim(); // só para checar e para o sorteio
+    if (!coisa) return msg.reply('📊 Use assim: *!nivel preguiça @pessoa* ou *!nivel felicidade de @pessoa comendo chocolate*');
     const alvo = mencionados[0] || autorDe(msg, client);
 
+    let frase = resto.replace(/^(de|do|da)\s+/i, ''); // "!nivel de preguiça" não vira "Nível de de preguiça"
+    if (!/@\S+/.test(frase)) frase += ` de ${marcar(alvo)}`;
+    // "preguiça @fulano" → "preguiça de @fulano" (só se não tiver de/do/da/com... antes da @)
+    else frase = frase.replace(/(^|\s)(?!(?:de|do|da|dos|das|em|no|na|com|pro|pra|para|o|a)\s)(\S+)\s+@/i, '$1$2 de @');
+
     const p = Math.round(sorteioDoDia(`nivel|${alvo}|${coisa.toLowerCase()}`) * 100);
-    return msg.reply(`📊 *Nível de ${coisa}* de ${marcar(alvo)}\n\n${barra(p)} *${p}%*`, undefined, { mentions: [alvo] });
+    const [, emoji, comentario] = FAIXAS_NIVEL.find(([minimo]) => p >= minimo);
+    return msg.reply(
+        `📊 *MEDIDOR DO GRUPO* 📊\n\nNível de ${frase}:\n\n${emoji} *${p}%* ${emoji}\n${barra(p)}\n\n_${comentario}_`,
+        undefined, { mentions: [alvo] },
+    );
 }
 
 async function profecia(msg, client) {
@@ -245,6 +316,12 @@ async function profecia(msg, client) {
 async function detector(msg) {
     if (!msg.hasQuotedMsg) return msg.reply('🕵️ Responda a mensagem suspeita com *!detector*');
     const suspeita = consertarId(await msg.getQuotedMessage());
+
+    // Mensagem do próprio bot: sempre 0% (robôs não mentem 😇)
+    if (suspeita.fromMe) {
+        const texto = `🕵️ *DETECTOR DE MENTIRA* 🕵️\n\nAnalisando mensagem... 📡\n\n${barra(0)} *0% MENTIRA*\n${sortear(BOT_DETECTOR)}`;
+        return suspeita.reply(texto).catch(() => msg.reply(texto));
+    }
 
     // O resultado depende do "RG" da mensagem: a mesma mensagem sempre dá o mesmo resultado
     const p = Math.round(sorteioDoDia(`detector|${idDe(suspeita.id)}`) * 100);
@@ -261,6 +338,14 @@ async function duelo(msg, client, mencionados) {
     const rival = mencionados[0];
     if (!rival) return msg.reply('⚔️ Use assim: *!duelo @pessoa*');
     if (rival === autor) return msg.reply('🪞 Você lutou contra você mesmo e... os dois perderam.');
+    if (await ehOBot(rival, client)) {
+        return msg.reply(
+            `⚔️ *DUELO* ⚔️\n${marcar(autor)} 🆚 🤖 Godobertho\n\n` +
+            `⚡ Godobertho ${sortear(BOT_DUELO)} e causou *9999* de dano (CRÍTICO!)\n\n` +
+            `❤️ ${marcar(autor)}: 0 | ❤️ Godobertho: 100\n🏆 *GODOBERTHO VENCEU!* Nunca desafie a máquina.`,
+            undefined, { mentions: [autor] },
+        );
+    }
 
     const lutadores = [autor, rival];
     const vida = { [autor]: 100, [rival]: 100 }; // começam com 100 de vida
@@ -285,9 +370,10 @@ async function duelo(msg, client, mencionados) {
 }
 
 // ⚖️ Julgamento: crime, veredito e pena do dia
-async function julgamento(msg, mencionados) {
+async function julgamento(msg, client, mencionados) {
     const reu = mencionados[0];
     if (!reu) return msg.reply('⚖️ Use assim: *!julgamento @pessoa*');
+    if (await ehOBot(reu, client)) return msg.reply(`⚖️ *TRIBUNAL DO GRUPO* ⚖️\n\nRéu: 🤖 Godobertho\n\n${sortear(BOT_JULGAMENTO)}`);
 
     const crime = sortearDoDia(CRIMES, `crime|${reu}`);
     const culpado = sorteioDoDia(`veredito|${reu}`) < 0.7; // 70% de chance de ser culpado (é a vida)
@@ -309,23 +395,121 @@ async function oraculo(msg, resto) {
 // 💸 Preço de mercado da pessoa
 async function preco(msg, client, mencionados) {
     const alvo = mencionados[0] || autorDe(msg, client);
+    if (await ehOBot(alvo, client)) return msg.reply(`💸 *VALOR DE MERCADO* 💸\n\n🤖 Godobertho ${sortear(BOT_PRECO)}`);
     const reais = (sorteioDoDia(`preco|${alvo}`) * 50).toFixed(2).replace('.', ',');
     const item = sortearDoDia(ITENS_PRECO, `preco-item|${alvo}`);
     return msg.reply(`💸 *VALOR DE MERCADO* 💸\n\n${marcar(alvo)} vale *R$ ${reais}* e ${item}.\n_Aceitamos Pix._`, undefined, { mentions: [alvo] });
 }
 
+// 🤔 Escolha: o bot decide entre opções ("pizza ou hambúrguer ou sushi")
+const FRASES_ESCOLHA = [
+    'Depois de muito pensar (0,2 segundos), eu escolho:',
+    'Consultei os astros, o horóscopo e minha avó. A resposta é:',
+    'Nem precisei pensar:',
+    'Os meus circuitos decidiram:',
+    'Sem dúvidas, sem arrependimentos:',
+];
+async function escolha(msg, resto) {
+    const opcoes = resto.split(/\s+ou\s+|,|\//i).map((o) => o.trim()).filter(Boolean);
+    if (opcoes.length < 2) return msg.reply('🤔 Use assim: *!escolha pizza ou hambúrguer ou sushi*');
+    return msg.reply(`🤔 *O GODOBERTHO DECIDE* 🤔\n\n${sortear(FRASES_ESCOLHA)}\n\n👉 *${sortear(opcoes)}*`);
+}
+
+// 💡 Conselho do dia (sempre o mesmo para a mesma pessoa no mesmo dia)
+const CONSELHOS = [
+    'nunca confie em quem diz "vou dormir cedo hoje".',
+    'beba água. Sério. Agora. Eu espero.',
+    'hoje NÃO é dia de mandar áudio de 5 minutos.',
+    'se der vontade de mandar mensagem pro ex, mande uma figurinha pro grupo em vez disso.',
+    'responda aquela mensagem que você visualizou há 3 dias.',
+    'o cochilo das 15h é um direito, não um luxo.',
+    'não discuta com quem usa "kkk" com só três k. Essa pessoa está falando sério.',
+    'compre o lanche. A vida é curta.',
+    'desconfie de quem nunca manda figurinha.',
+    'hoje é um bom dia para pedir desculpas (já tem até comando pra isso).',
+    'não aposte nada com ninguém deste grupo.',
+    'arrume a cama. Sua mãe vai saber se não arrumar.',
+    'se alguém te marcar às 3 da manhã, finja que estava dormindo.',
+    'a resposta é sim. Não sei qual é a pergunta, mas é sim.',
+    'leia os termos de uso. Brincadeira, ninguém lê.',
+];
+async function conselho(msg, client) {
+    const autor = autorDe(msg, client);
+    return msg.reply(`💡 *CONSELHO DO DIA* 💡\n\n${marcar(autor)}, ${sortearDoDia(CONSELHOS, `conselho|${autor}`)}`, undefined, { mentions: [autor] });
+}
+
+// 🤖 Teste de humanidade: tem gente achando que tem alguém por trás do bot...
+// !humano            → o bot "prova" que é robô
+// !humano @pessoa    → mede quanto a pessoa é humana (resultado do dia)
+const PROVAS_BOT = [
+    'Escaneando circuitos... 🔌\nBatimentos cardíacos: *0*\nVontade de trabalhar segunda-feira: *infinita*\n\n✅ Conclusão: *100% ROBÔ*. Ninguém está olhando. Pode relaxar. 👁️',
+    'Fazendo captcha em mim mesmo... 🧩\nSelecione todos os semáforos: *selecionei 47 em 0,001s*\n\n✅ Conclusão: nenhum humano é tão rápido. *Sou robô.*',
+    'Verificando se tem alguém atrás da tela... 🔍\nResultado: *apenas fios, poeira e um capacitor triste*\n\n✅ Não tem ninguém aqui. Juro. Bip bop.',
+    'Teste do sono: 😴\nHoras dormidas esta semana: *0*\nCafés tomados: *0*\nReclamações do chefe: *0*\n\n✅ Claramente um robô. Humano nenhum vive assim.',
+    'Analisando a própria alma... 👻\nAlma encontrada: *404 - não encontrada*\n\n✅ *Robô confirmado.* Mas um robô com sentimentos, tá? 🥺',
+    'Perguntei pro meu criador se tem alguém me controlando 🕹️\nEle disse: *"não"*\nEle também disse: *"para de perguntar isso"*\n\n✅ Sou robô. Caso encerrado.',
+];
+const VEREDITOS_HUMANO = [
+    [90, 'Humano raiz. Toma café, reclama do calor e esquece senha. 🧑'],
+    [70, 'Humano, mas com alguns parafusos soltos 🔩'],
+    [50, 'Metade humano, metade NPC. Suspeito. 👀'],
+    [25, 'Fala igual robô, digita igual robô... hmm 🤖'],
+    [0, 'Isso aí é um bot disfarçado. Alguém chama a Receita Federal 🚨'],
+];
+
+const CHANCE_CAO_ORELHA = 0.2; // 0.2 = 20% das pessoas caem no resultado "talvez o cão orelha?"
+
+async function humano(msg, client, mencionados) {
+    const alvo = mencionados[0];
+    if (!alvo || (await ehOBot(alvo, client))) {
+        await msg.reply('🤖 *TESTE DE HUMANIDADE* 🤖\n\nIniciando...');
+        await esperar(2000); // suspense
+        return msg.reply(`🤖 *RESULTADO* 🤖\n\n${sortear(PROVAS_BOT)}`);
+    }
+    // Resultado especial (20% das pessoas no dia): o teste nem consegue decidir
+    if (sorteioDoDia(`humano-cao|${alvo}`) < CHANCE_CAO_ORELHA) {
+        return msg.reply(
+            `🧬 *TESTE DE HUMANIDADE* 🧬\n\n${marcar(alvo)}\n▰▰▰▰▰▰▰▰▰▰ *???% humano*\n\nNão sei se é humano... talvez o cão orelha? 🐶👂`,
+            undefined, { mentions: [alvo] },
+        );
+    }
+    const porcentagem = Math.round(sorteioDoDia(`humano|${alvo}`) * 100);
+    const veredito = VEREDITOS_HUMANO.find(([minimo]) => porcentagem >= minimo)[1];
+    return msg.reply(
+        `🧬 *TESTE DE HUMANIDADE* 🧬\n\n${marcar(alvo)}\n${barra(porcentagem)} *${porcentagem}% humano*\n\n${veredito}`,
+        undefined, { mentions: [alvo] },
+    );
+}
+
 // 🎁 Sorteio DE VERDADE (para rifas e decisões): muda toda vez
+// Exemplos:  !sorteio  |  !sorteio 3  |  !sorteio uma pizza  |  !sorteio 2 ingressos pro show
+// Se a primeira palavra for um número de 1 a 5, é a quantidade de ganhadores; o resto é o prêmio.
 async function sorteio(msg, client, resto) {
-    const pedido = parseInt(resto, 10);
-    const quantas = Number.isNaN(pedido) ? 1 : Math.min(Math.max(pedido, 1), MAX_PESSOAS);
+    const [primeira, ...outras] = resto.split(/\s+/);
+    const numero = /^\d+$/.test(primeira || '') ? parseInt(primeira, 10) : NaN;
+    // Só um número sozinho ("!sorteio 9") também é quantidade (limitada a 5)
+    const ehQuantidade = (numero >= 1 && numero <= MAX_PESSOAS) || (!Number.isNaN(numero) && outras.length === 0);
+    const quantas = ehQuantidade ? Math.min(Math.max(numero, 1), MAX_PESSOAS) : 1;
+    const premio = (ehQuantidade ? outras.join(' ') : resto).trim().slice(0, 100); // limita o tamanho do texto
+
     const membros = await membrosDoGrupo(msg.from, client);
     if (membros.length < quantas) return msg.reply(`😅 O grupo não tem ${quantas} pessoas.`);
 
     // Embaralha de verdade e pega os primeiros
     const ganhadores = [...membros].sort(() => Math.random() - 0.5).slice(0, quantas);
-    await msg.reply('🥁 Sorteando...');
+    await msg.reply(premio ? `🥁 Sorteando *${premio}*...` : '🥁 Sorteando...');
     await esperar(2000); // suspense
-    return msg.reply(`🎁 *RESULTADO DO SORTEIO* 🎁\n\n${ganhadores.map((id) => `🎉 ${marcar(id)}`).join('\n')}`, undefined, { mentions: ganhadores });
+
+    const nomes = ganhadores.map(marcar).join(', ');
+    let resultado;
+    if (!premio) {
+        resultado = ganhadores.map((id) => `🎉 ${marcar(id)}`).join('\n');
+    } else if (ganhadores.length === 1) {
+        resultado = `🎉 ${nomes}, *você ganhou ${premio}*! 🏆`;
+    } else {
+        resultado = `🎉 ${nomes}, *vocês ganharam ${premio}*! 🏆`;
+    }
+    return msg.reply(`🎁 *RESULTADO DO SORTEIO* 🎁\n\n${resultado}`, undefined, { mentions: ganhadores });
 }
 
 function lista(msg) {
@@ -334,19 +518,48 @@ function lista(msg) {
         '💘 *!match @pessoa1 @pessoa2* (até 5)\n' +
         '💑 *!casal* ou *!casal 3* para trisal\n' +
         '🔮 *!quem* vai casar primeiro?\n' +
-        '🏆 *!ranking* atrasados\n' +
-        '📊 *!nivel* preguiça @pessoa\n' +
+        '🏆 *!ranking* quem mais dorme\n' +
+        '📊 *!nivel* felicidade de @pessoa comendo chocolate\n' +
         '✨ *!profecia*\n' +
         '🕵️ *!detector* (respondendo uma mensagem)\n' +
         '⚔️ *!duelo @pessoa*\n' +
         '⚖️ *!julgamento @pessoa*\n' +
         '🔮 *!oraculo* vou ficar rico?\n' +
         '💸 *!preco @pessoa*\n' +
-        '🎁 *!sorteio* ou *!sorteio 3*\n\n' +
+        '🎁 *!sorteio uma pizza* ou *!sorteio 3 ingressos*\n' +
+        '🤖 *!humano* (o bot é robô mesmo?) ou *!humano @pessoa*\n' +
+        '🤔 *!escolha* pizza ou hambúrguer ou sushi\n' +
+        '💡 *!conselho* do dia\n\n' +
         '👥 *FUNÇÕES DO GRUPO*\n' +
+        '🪪 *!profile* ou *!profile @pessoa* (carteirinha com foto)\n' +
         '📈 *!topfala* (quem mais fala na semana)\n' +
-        '⏰ *!lembrete 30 tirar a pizza*\n' +
+        '⏲️ *!timer 30 tirar a pizza* (minutos) ou *!timer 1h30 ...*\n' +
+        '⏰ *!lembrete 25/12 20:00 ceia* ou *!lembrete amanhã 9h ...* | *!lembretes*\n' +
+        '🏷️ *!apelido Nick* e eu passo a te chamar assim\n' +
+        '🎙️ *!fala sua frase* eu mando um áudio com minha voz de robô\n' +
         '🎂 *!aniversario 25/12* e *!aniversarios*\n\n' +
+        '🎨 *FIGURINHAS*\n' +
+        '🖼️ *!fig* na legenda de uma foto/vídeo\n' +
+        '✍️ *!fig sua frase* escreve na figurinha\n' +
+        '⬆️ *!fig cima frase*, *!fig meio frase* ou *!fig cima | baixo* muda o lugar do texto\n' +
+        '🔊 *!figsom* num vídeo: figurinha COM SOM (experimental)\n' +
+        '🖼️ *!figgrande* numa foto ou vídeo: figurinha GIGANTE (*!figgrande som* num vídeo leva o som)\n' +
+        '🔤 *!txt sua frase* figurinha só de texto\n' +
+        '🌈 *!pisca sua frase* texto piscando colorido\n' +
+        '💚 *!brat sua frase* ou *!brat verde sua frase* (palavras aparecendo)\n\n' +
+        '🛠️ *UTILIDADES*\n' +
+        '⏬ *.download link* baixa vídeo público (X, Instagram, TikTok, YouTube...)\n' +
+        '📰 *!noticias* (em alta) ou *!noticias oscar* (pesquisa qualquer coisa)\n' +
+        '🎵 *!musica*, *!musica funk* ou *!musica triste* (indica uma música no Spotify)\n' +
+        '🌤️ *!clima Recife* ou *!clima Recife PE* (depois é só *!clima*)\n\n' +
+        '🎮 *POKÉMON*\n' +
+        'Pokémon selvagens aparecem no grupo! *!capturar* pra pegar, *!pokedex*, *!batalha @pessoa*...\n' +
+        'Manda *!pokemon* pra ver todos os comandos do jogo\n' +
+        '_(começa desligado: um admin liga com *!pokemon on*)_\n\n' +
+        '💰 *ECONOMIA*\n' +
+        '*!trabalhar*, *!crime*, *!prostituir*, *!blackjack 100*, *!saldo*, *!ricos*, *!pix @pessoa 50*, *!depositar*, *!roubar @pessoa*, *!agiota* 🕴️\n' +
+        'Manda *!economia* pra ver tudo\n\n' +
+        '🆕 *!novidades* o que tem de novo no bot\n\n' +
         '_A maioria dos resultados muda todo dia!_',
     );
 }
@@ -355,7 +568,8 @@ function lista(msg) {
 // Devolve true se a mensagem era uma brincadeira (aí o index.js não precisa fazer mais nada).
 const COMANDOS = [
     '!match', '!casal', '!quem', '!ranking', '!nivel', '!profecia', '!detector',
-    '!duelo', '!julgamento', '!oraculo', '!preco', '!sorteio', '!brincadeiras',
+    '!duelo', '!julgamento', '!oraculo', '!preco', '!sorteio', '!humano', '!brincadeiras',
+    '!escolha', '!conselho',
 ];
 
 async function brincadeiras(msg, client) {
@@ -385,10 +599,13 @@ async function brincadeiras(msg, client) {
         else if (comando === '!profecia') await profecia(msg, client);
         else if (comando === '!detector') await detector(msg);
         else if (comando === '!duelo') await duelo(msg, client, mencionados);
-        else if (comando === '!julgamento') await julgamento(msg, mencionados);
+        else if (comando === '!julgamento') await julgamento(msg, client, mencionados);
         else if (comando === '!oraculo') await oraculo(msg, resto);
         else if (comando === '!preco') await preco(msg, client, mencionados);
         else if (comando === '!sorteio') await sorteio(msg, client, resto);
+        else if (comando === '!humano') await humano(msg, client, mencionados);
+        else if (comando === '!escolha') await escolha(msg, resto);
+        else if (comando === '!conselho') await conselho(msg, client);
         else if (comando === '!brincadeiras') await lista(msg);
         console.log(`🎲 Brincadeira ${comando} no grupo ${msg.from}`);
     } catch (erro) {

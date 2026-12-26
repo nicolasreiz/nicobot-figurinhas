@@ -40,6 +40,15 @@ async function baixarMidia(client, mensagem) {
     // chegaria ao nosso código só como "r: r", sem explicação nenhuma.
     const resultado = await client.pupPage.evaluate(async (msgId) => {
         const avisos = [];
+        // Tempo limite: às vezes o WhatsApp fica esperando pra sempre e o bot travava mudo
+        const comLimite = (promessa, ms, nome) => Promise.race([promessa, new Promise((_, rej) => setTimeout(() => rej(new Error(nome + ' demorou mais de ' + ms / 1000 + ' s')), ms))]);
+        // Plano B: se o WhatsApp já baixou o arquivo (passo 2), lê ele direto da memória
+        const doBlob = async () => {
+            const blob = msg.mediaData && msg.mediaData.mediaBlob;
+            const arq = blob && (typeof blob.forceToBlob === 'function' ? blob.forceToBlob() : blob);
+            if (!arq || typeof arq.arrayBuffer !== 'function') return null;
+            return { avisos, data: await window.WWebJS.arrayBufferToBase64Async(await arq.arrayBuffer()), mimetype: msg.mimetype, filename: msg.filename, filesize: msg.size };
+        };
         const explicar = (e) => `${e && e.name}: ${e && e.message} | ${String(e)}`;
 
         // 1) Acha a mensagem
@@ -59,7 +68,7 @@ async function baixarMidia(client, mensagem) {
         //    Se falhar, NÃO desiste: o passo 3 baixa direto mesmo assim.
         try {
             if (msg.mediaData && msg.mediaData.mediaStage !== 'RESOLVED') {
-                await msg.downloadMedia({ downloadEvenIfExpensive: true, rmrReason: 1 });
+                await comLimite(msg.downloadMedia({ downloadEvenIfExpensive: true, rmrReason: 1 }), 40000, 'preparar a mídia');
             }
         } catch (e) {
             avisos.push('passo 2 falhou, tentando baixar direto: ' + explicar(e));
@@ -74,7 +83,7 @@ async function baixarMidia(client, mensagem) {
                 apply: () => coringa,
             });
 
-            const arquivo = await window.require('WAWebDownloadManager').downloadManager.downloadAndMaybeDecrypt({
+            const arquivo = await comLimite(window.require('WAWebDownloadManager').downloadManager.downloadAndMaybeDecrypt({
                 directPath: msg.directPath,
                 encFilehash: msg.encFilehash,
                 filehash: msg.filehash,
@@ -84,7 +93,7 @@ async function baixarMidia(client, mensagem) {
                 mimetype: msg.mimetype, // <- A CORREÇÃO: a linha que faltava na biblioteca
                 signal: new AbortController().signal,
                 downloadQpl: coringa,
-            });
+            }), 40000, 'baixar o arquivo');
 
             return {
                 avisos,
@@ -94,6 +103,7 @@ async function baixarMidia(client, mensagem) {
                 filesize: msg.size,
             };
         } catch (e) {
+            try { const b = await doBlob(); if (b) { avisos.push('passo 3 falhou (' + explicar(e) + '), usei o arquivo que o WhatsApp já tinha'); return b; } } catch { /* sem plano B */ }
             return { avisos, erro: 'passo 3 (baixar o arquivo): ' + explicar(e) };
         }
     }, mensagem.id._serialized);
