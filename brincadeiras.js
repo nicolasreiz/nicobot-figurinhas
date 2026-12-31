@@ -557,7 +557,7 @@ function lista(msg) {
         'Manda *!pokemon* pra ver todos os comandos do jogo\n' +
         '_(começa desligado: um admin liga com *!pokemon on*)_\n\n' +
         '💰 *ECONOMIA*\n' +
-        '*!trabalhar*, *!crime*, *!prostituir*, *!blackjack 100*, *!saldo*, *!ricos*, *!pix @pessoa 50*, *!depositar*, *!roubar @pessoa*, *!agiota* 🕴️\n' +
+        '*!trabalhar*, *!crime*, *!biscoitar*, *!blackjack 100*, *!saldo*, *!ricos*, *!pix @pessoa 50*, *!depositar*, *!roubar @pessoa*, *!agiota* 🕴️\n' +
         'Manda *!economia* pra ver tudo\n\n' +
         '🆕 *!novidades* o que tem de novo no bot\n\n' +
         '_A maioria dos resultados muda todo dia!_',

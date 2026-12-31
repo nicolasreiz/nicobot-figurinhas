@@ -100,7 +100,7 @@ function ganhar(c, valor) {
 const nivelDe = (c) => 1 + Math.floor(Math.sqrt((c.xp || 0) / 10));
 const xpDoNivel = (n) => 10 * (n - 1) ** 2;
 
-const XP = { trabalhar: 2, crime: 3, contrabando: 5, prostituir: 3, mendigar: 1, reciclar: 1, cantar: 1, uber: 2, streamar: 2, freela: 3, postar: 2, pescar: 1, lojinha: 2, loterica: 6, banco: 12, carroforte: 18, suico: 30, central: 25, cassino: 40, moeda: 50, reserva: 120, espanha: 50, servico: 2 };
+const XP = { trabalhar: 2, crime: 3, contrabando: 5, biscoitar: 3, mendigar: 1, reciclar: 1, cantar: 1, uber: 2, streamar: 2, freela: 3, postar: 2, pescar: 1, lojinha: 2, loterica: 6, banco: 12, carroforte: 18, suico: 30, central: 25, cassino: 40, moeda: 50, reserva: 120, espanha: 50, servico: 2 };
 
 // Conserta contas que perderam o XP (bug do Banco da Espanha, dez/2026): o XP volta pelo
 // menos pro nível que a pessoa já tinha (dá pra saber pelos pontos de habilidade que ela gastou)
@@ -127,7 +127,7 @@ const HABILIDADES = {
     ladrao: { nome: 'Mão Leve', emoji: '🦹', texto: '+5% de chance no !crime e no !roubar' },
     blindado: { nome: 'Casca Grossa', emoji: '🛡️', texto: 'ladrões têm -5% de chance e levam 15% menos de você' },
     hacker: { nome: 'Hacker', emoji: '🧠', texto: '+1 tentativa no cofre dos assaltos' },
-    carisma: { nome: 'Carisma', emoji: '💋', texto: '+15% no !prostituir, !postar, !cantar e !streamar' },
+    carisma: { nome: 'Carisma', emoji: '💋', texto: '+15% no !biscoitar, !postar, !cantar e !streamar' },
     investidor: { nome: 'Investidor', emoji: '📈', texto: '+15% na renda dos negócios' },
     atuacao: { nome: 'Atuação', emoji: '🎭', texto: '+8% de chance de passar nos testes do !atuar' },
 };
@@ -216,7 +216,7 @@ function salario(c) {
 const luxo = require('./economia-luxo'); // bens de luxo dão bônus (carro, casa, iate...)
 function multGanho(c, tipo) {
     if (tipo === 'trabalhar') return 1 + luxo.bonusBens(c, 'salario'); // 🏎️ carro esportivo
-    return ['prostituir', 'postar', 'cantar', 'streamar'].includes(tipo) ? 1 + 0.15 * rank(c, 'carisma') : 1;
+    return ['biscoitar', 'postar', 'cantar', 'streamar'].includes(tipo) ? 1 + 0.15 * rank(c, 'carisma') : 1;
 }
 // Multas pela metade pro advogado
 const fatorMulta = (c) => (tem(c, 'advogado') || tem(c, 'juiz') ? 0.5 : 1);
@@ -262,7 +262,7 @@ const ITENS = {
     // Úteis no dia a dia (*!usar nome*)
     kit: { nome: 'Kit médico', emoji: '🩹', preco: 2500, texto: '*!usar kit* sai do hospital ou do cemitério na hora' },
     habeas: { nome: 'Habeas corpus', emoji: '🗝️', preco: 5000, texto: '*!usar habeas* sai da cadeia na hora' },
-    energetico: { nome: 'Energético', emoji: '⚡', preco: 600, texto: '*!usar energetico* zera a espera de trabalhar, crime, prostituir e dos bicos. Só 1 por dia (mais que isso = infarto 🫀)' },
+    energetico: { nome: 'Energético', emoji: '⚡', preco: 600, texto: '*!usar energetico* zera a espera de trabalhar, crime, biscoitar e dos bicos. Só 1 por dia (mais que isso = infarto 🫀)' },
     cachorro: { nome: 'Cão de guarda', emoji: '🐕', preco: 6000, texto: 'ladrões têm -10% de chance contra você (não gasta)' },
     pedecabra: { nome: 'Pé de cabra', emoji: '🔧', preco: 1200, texto: '+15% de chance no *!roubar* (gasta 1 por tentativa, sozinho)' },
 };
@@ -344,7 +344,7 @@ function usarItem(msg, c, nome) {
     return msg.reply({
         kit: '🩹 Fez um curativo caprichado e saiu andando! Você está livre. 💪',
         habeas: '🗝️ O advogado chegou com o habeas corpus e você saiu pela porta da frente! 😎',
-        energetico: '⚡ Tomou um energético e ficou ELÉTRICO! Trabalhar, crime, prostituir e os bicos estão liberados agora.\n_⚠️ Outro antes de 24h = infarto 🫀_',
+        energetico: '⚡ Tomou um energético e ficou ELÉTRICO! Trabalhar, crime, biscoitar e os bicos estão liberados agora.\n_⚠️ Outro antes de 24h = infarto 🫀_',
     }[id]);
 }
 

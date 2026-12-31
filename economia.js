@@ -2,7 +2,7 @@
 //  Jogo de ECONOMIA (dinheiro de mentira, só pra zoeira)
 //  !trabalhar  → sempre ganha, mas pouco (a cada 1h)
 //  !crime      → ganha bem ou perde dinheiro (a cada 2h)
-//  !prostituir → ganha muito ou perde dinheiro (a cada 4h)
+//  !biscoitar → ganha muito ou perde dinheiro (a cada 4h)
 //  !blackjack  → aposta o dinheiro no 21 contra a banca
 //  !saldo, !ricos, !pix
 //  !depositar / !sacar → guarda o dinheiro no banco (lá ninguém rouba)
@@ -26,7 +26,7 @@ const TRABALHOS = {
     // (o salário do !trabalhar depende do EMPREGO: veja economia-extras.js)
     trabalhar: { minutos: 30, chanceDarCerto: 1, ganho: [100, 250], perda: [0, 0] },
     crime: { minutos: 60, chanceDarCerto: 0.6, ganho: [300, 800], perda: [150, 400] },
-    prostituir: { minutos: 120, chanceDarCerto: 0.5, ganho: [600, 1500], perda: [250, 600] },
+    biscoitar: { minutos: 120, chanceDarCerto: 0.5, ganho: [600, 1500], perda: [250, 600] },
     // #292/#293: contrabando (no lugar de "vender drogas"): arriscado, ganha bem, perde a carga se a Receita pegar
     contrabando: { minutos: 180, chanceDarCerto: 0.45, ganho: [2500, 7000], perda: [1200, 3500] },
     // Bicos: dinheiro pequeno, mais rápido
@@ -113,14 +113,14 @@ const FRASES = {
             'O cachorro do vizinho te pegou. Calça nova e vacina: {v} 🐶',
         ],
     },
-    prostituir: {
+    biscoitar: {
         certo: [
-            'Ficou na esquina fazendo charme e um coroa do Corolla pagou {v} só pra desabafar sobre a ex 🚗',
+            'Postou selfie fazendo charme e um coroa do Corolla pagou {v} só pra desabafar sobre a ex 🚗',
             'Vendeu foto do pé na internet e faturou {v} 🦶',
-            'Fez striptease na festa da firma e jogaram {v} em notas de 2 💃',
+            'Dançou na festa da firma e jogaram {v} em notas de 2 💃',
             'Um cliente misterioso pagou {v} só pra você ouvir ele reclamar do chefe por 3 horas 🎧',
             'Fez dancinha no TikTok e um gringo mandou {v} de pix 🕺',
-            'Foi acompanhante de luxo num casamento de rico e ainda levou docinho pra casa. Ganhou {v} 💍',
+            'Foi figurante num casamento de rico e ainda levou docinho pra casa. Ganhou {v} 💍',
             'Fingiu ser namorado(a) de alguém no almoço de família. Cachê: {v} 🍗',
             'Fez live de madrugada e os fãs mandaram {v} 📹',
         ],
@@ -132,7 +132,7 @@ const FRASES = {
             'Caiu do salto, torceu o pé e gastou {v} no hospital 👠',
             'A polícia chegou e você pagou {v} de fiança 🚓',
             'Te pagaram com nota de 3 reais falsa. Prejuízo de {v} 💸',
-            'Pegou chuva na esquina, ficou gripado(a) e gastou {v} na farmácia 🤧',
+            'Pegou chuva fazendo ensaio de fotos, ficou gripado(a) e gastou {v} na farmácia 🤧',
         ],
     },
     // ---------- Bicos (dinheiro pequeno, mais rápido) ----------
@@ -381,7 +381,7 @@ function pagar(msg, pessoa, valorTexto) {
         : `🕴️ "Pagou ${dinheiro(valor)}. Ainda falta *${dinheiro(c.divida.valor)}*, e o relógio tá correndo..." ⏳\nSaldo: ${dinheiro(c.saldo)}`);
 }
 
-// ---------- Trabalhar / crime / prostituir ----------
+// ---------- Trabalhar / crime / biscoitar ----------
 function trabalho(msg, pessoa, tipo) {
     const t = TRABALHOS[tipo];
     const c = conta(msg.from, pessoa, msg);
@@ -411,8 +411,8 @@ function trabalho(msg, pessoa, tipo) {
 }
 
 // #242: "!trabalhartudo" faz todos os trabalhos liberados de uma vez, numa mensagem só
-// ("!trabalhartudo seguro" pula os arriscados: crime, prostituir e contrabando)
-const ARRISCADOS = ['crime', 'prostituir', 'contrabando'];
+// ("!trabalhartudo seguro" pula os arriscados: crime, biscoitar e contrabando)
+const ARRISCADOS = ['crime', 'biscoitar', 'contrabando'];
 // 🎄 !presente: 1 por dia por pessoa (vale em um grupo só por dia), de 24 a 26/12. No dia 25 vem em dobro.
 function presenteDeNatal(msg, pessoa) {
     if (!require('./util').ehNatal()) return msg.reply('🎄 O *!presente* só existe no Natal (24 a 26 de dezembro). Volta ano que vem! 🎅');
@@ -483,7 +483,7 @@ function trabalharTudo(msg, pessoa, opcao) {
         `${saldoDoDia >= 0 ? '📈' : '📉'} Total: *${saldoDoDia >= 0 ? '+' : '-'}${dinheiro(Math.abs(saldoDoDia))}*\n` +
         `👛 Carteira: ${dinheiro(c.saldo)}${c.saldo < 0 ? ' _(tá devendo!)_' : ''}` +
         (esperando.length ? `\n\n⏳ Ainda esperando: ${esperando.join(', ')}` : '') +
-        (!seguro ? '\n_Quer pular crime, prostituir e contrabando? *!trabalhartudo seguro*_' : '') +
+        (!seguro ? '\n_Quer pular crime, biscoitar e contrabando? *!trabalhartudo seguro*_' : '') +
         (c.saldo >= 500 ? '\n_Dica: *!depositar tudo* pra ninguém te roubar_ 🏦' : '') + extrasTexto,
     );
 }
@@ -808,11 +808,11 @@ const AJUDA =
     '💰 *ECONOMIA DO GRUPO*\n_(dinheiro de mentira, só pela zoeira)_\n\n' +
     '👷 *!trabalhar* sempre ganha (a cada 30 min; o emprego muda o salário)\n' +
     (require('./util').ehNatal() ? '🎄 *!presente* abre seu presente de Natal do dia (24 a 26/12) · *!assalto noel* assalta o trenó do Papai Noel\n' : '') +
-    '💼 *!trabalhartudo* faz todos os trabalhos liberados de uma vez (*!trabalhartudo seguro* pula crime, prostituir e contrabando)\n' +
+    '💼 *!trabalhartudo* faz todos os trabalhos liberados de uma vez (*!trabalhartudo seguro* pula crime, biscoitar e contrabando)\n' +
     '🦹 *!crime* ganha bem ou perde (a cada 1h)\n' +
     '📦 *!contrabando* bem arriscado, mas paga muito (a cada 3h)\n' +
     '🏁 *!temporada* corrida de 2 semanas: quem mais lucrar ganha prêmio\n' +
-    '💋 *!prostituir* ganha muito ou perde (a cada 2h)\n' +
+    '💋 *!biscoitar* ganha muito ou perde (a cada 2h)\n' +
     '🪙 *BICOS* (grana pequena, mais rápido):\n' +
     '   🙏 *!mendigar* (1h) · ♻️ *!reciclar* (1h30) · 🎤 *!cantar* (1h30) · 🚗 *!uber* (2h)\n' +
     '   🎮 *!streamar* (3h) · 💻 *!freela* (4h)\n' +
@@ -1255,7 +1255,7 @@ function reviver(msg, alvo, minutosTexto) {
     return msg.reply(`${frase}\n\nJá pode trabalhar, apostar e roubar de novo! 💪`, undefined, { mentions: [alvo] });
 }
 
-// "!adiantar @pessoa" libera trabalhar/crime/prostituir · "!adiantar @pessoa 30" tira 30 min de cada
+// "!adiantar @pessoa" libera trabalhar/crime/biscoitar · "!adiantar @pessoa 30" tira 30 min de cada
 function adiantar(msg, alvo, minutosTexto) {
     if (!alvo) return msg.reply('⏩ Use: *!adiantar @pessoa* (libera tudo) ou *!adiantar @pessoa 30* (tira 30 min de cada espera)');
     const c = conta(msg.from, alvo);
@@ -1337,7 +1337,7 @@ const APELIDOS = {
     '!trabalhar': 'trabalhar', '!work': 'trabalhar',
     '!crime': 'crime',
     '!contrabando': 'contrabando', '!contrabandear': 'contrabando',
-    '!prostituir': 'prostituir', '!slut': 'prostituir',
+    '!biscoitar': 'biscoitar',
     '!mendigar': 'mendigar', '!reciclar': 'reciclar', '!cantar': 'cantar', '!uber': 'uber',
     '!streamar': 'streamar', '!live': 'streamar', '!freela': 'freela',
 };
